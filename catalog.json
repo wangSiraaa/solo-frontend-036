@@ -1,0 +1,193 @@
+{
+  "taskId": "fe-sec-036",
+  "generatedAt": "2026-12-10T06:30:00+08:00",
+  "title": "纸厂配方离线试验目录（概要）",
+  "lines": [
+    {
+      "id": "L1",
+      "name": "1#生产线",
+      "short": "一线",
+      "machine": "1#纸机 · 夹网成形"
+    },
+    {
+      "id": "L2",
+      "name": "2#生产线",
+      "short": "二线",
+      "machine": "2#纸机 · 长网成形"
+    },
+    {
+      "id": "L3",
+      "name": "3#生产线",
+      "short": "三线",
+      "machine": "3#纸机 · 新月型成形器"
+    }
+  ],
+  "constants": {
+    "batchCount": 12,
+    "itemsPerBatch": 96,
+    "totalItems": 1152,
+    "defaultRateBps": 204800,
+    "pendingBudgetBytes": 12582912,
+    "abortStopLimitMs": 1000,
+    "catalogSummaryLimitMs": 2000,
+    "frontendProgramBudget": 148000
+  },
+  "sameTitle": "纸机配方试验表",
+  "sameNameTables": [
+    "PZ-TP-2612-L1",
+    "PZ-TP-2612-L2"
+  ],
+  "tables": [
+    {
+      "id": "PZ-TP-2612-L1",
+      "title": "纸机配方试验表",
+      "lineId": "L1",
+      "lineName": "1#生产线",
+      "revision": 1,
+      "kind": "primary",
+      "role": "同名表·一线初发",
+      "issuedAt": "2026-12-10T08:30:00+08:00",
+      "issuedBy": "纸厂工艺科",
+      "corrects": null,
+      "note": "十二批 × 96 项练习主表；值班员中途换线时下载的大表",
+      "seed": 261201,
+      "bytes": 588008,
+      "batchCount": 12,
+      "itemsPerBatch": 96,
+      "totalItems": 1152,
+      "correctedCount": 0,
+      "correctedKeys": [],
+      "streamPath": "/api/tables/PZ-TP-2612-L1/stream",
+      "staticPath": "/data/PZ-TP-2612-L1.json",
+      "recordPath": "/api/tables/PZ-TP-2612-L1/record",
+      "sha256": "f67a76c9689acdec16fe91eb67252f5735174acb9de3f9951df4a93886f644f5"
+    },
+    {
+      "id": "PZ-TP-2612-L2",
+      "title": "纸机配方试验表",
+      "lineId": "L2",
+      "lineName": "2#生产线",
+      "revision": 1,
+      "kind": "same-name",
+      "role": "同名表·二线发放",
+      "issuedAt": "2026-12-10T08:35:00+08:00",
+      "issuedBy": "纸厂工艺科",
+      "corrects": null,
+      "note": "与一线表同名不同号、不同读数；凭表号/产线/编号区分",
+      "seed": 261202,
+      "bytes": 587114,
+      "batchCount": 12,
+      "itemsPerBatch": 96,
+      "totalItems": 1152,
+      "correctedCount": 0,
+      "correctedKeys": [],
+      "streamPath": "/api/tables/PZ-TP-2612-L2/stream",
+      "staticPath": "/data/PZ-TP-2612-L2.json",
+      "recordPath": "/api/tables/PZ-TP-2612-L2/record",
+      "sha256": "a84f25bc505138ff05e4bf530aec11e5e30b9c0f62b89ffb3fc5fd4ea2bf1487"
+    },
+    {
+      "id": "PZ-TP-2612-L1-R2",
+      "title": "纸机配方试验表",
+      "lineId": "L1",
+      "lineName": "1#生产线",
+      "revision": 2,
+      "kind": "correction",
+      "role": "更正再发·一线第 2 版",
+      "issuedAt": "2026-12-10T16:20:00+08:00",
+      "issuedBy": "纸厂工艺科（更正再发）",
+      "corrects": "PZ-TP-2612-L1",
+      "note": "更正一次：按编号更正 6 处读数，其余字节与初发一致",
+      "seed": 261201,
+      "bytes": 594586,
+      "batchCount": 12,
+      "itemsPerBatch": 96,
+      "totalItems": 1152,
+      "correctedCount": 6,
+      "correctedKeys": [
+        {
+          "batch": "B03",
+          "seq": 17,
+          "itemCode": "B03-017"
+        },
+        {
+          "batch": "B07",
+          "seq": 42,
+          "itemCode": "B07-042"
+        },
+        {
+          "batch": "B07",
+          "seq": 58,
+          "itemCode": "B07-058"
+        },
+        {
+          "batch": "B09",
+          "seq": 31,
+          "itemCode": "B09-031"
+        },
+        {
+          "batch": "B11",
+          "seq": 80,
+          "itemCode": "B11-080"
+        },
+        {
+          "batch": "B12",
+          "seq": 96,
+          "itemCode": "B12-096"
+        }
+      ],
+      "streamPath": "/api/tables/PZ-TP-2612-L1-R2/stream",
+      "staticPath": "/data/PZ-TP-2612-L1-R2.json",
+      "recordPath": "/api/tables/PZ-TP-2612-L1-R2/record",
+      "sha256": "1e22697d8855c50d75c0dde66a07a62b03df4489dd24be41c92ee1562740aae3"
+    },
+    {
+      "id": "PZ-TP-2612-L3",
+      "title": "三线成型配方试验表",
+      "lineId": "L3",
+      "lineName": "3#生产线",
+      "revision": 1,
+      "kind": "normal",
+      "role": "三线专用表",
+      "issuedAt": "2026-12-10T08:40:00+08:00",
+      "issuedBy": "纸厂工艺科",
+      "corrects": null,
+      "note": "名称与一线/二线同名表不同，同样为十二批 × 96 项",
+      "seed": 261203,
+      "bytes": 588031,
+      "batchCount": 12,
+      "itemsPerBatch": 96,
+      "totalItems": 1152,
+      "correctedCount": 0,
+      "correctedKeys": [],
+      "streamPath": "/api/tables/PZ-TP-2612-L3/stream",
+      "staticPath": "/data/PZ-TP-2612-L3.json",
+      "recordPath": "/api/tables/PZ-TP-2612-L3/record",
+      "sha256": "0484dd8447ee9571995a82544cbe0525578d0c03f1eca868e23b7ae764c68728"
+    },
+    {
+      "id": "PZ-TP-2611-L3-OLD",
+      "title": "三线旧批配方试验表",
+      "lineId": "L3",
+      "lineName": "3#生产线",
+      "revision": 3,
+      "kind": "legacy",
+      "role": "上月完整旧表·本机已收齐",
+      "issuedAt": "2026-11-20T10:00:00+08:00",
+      "issuedBy": "纸厂工艺科",
+      "corrects": null,
+      "note": "2026-11 批次完整旧表，已校验入库；换线/中止事故后仍须可查",
+      "seed": 261103,
+      "bytes": 592811,
+      "batchCount": 12,
+      "itemsPerBatch": 96,
+      "totalItems": 1152,
+      "correctedCount": 0,
+      "correctedKeys": [],
+      "streamPath": "/api/tables/PZ-TP-2611-L3-OLD/stream",
+      "staticPath": "/data/PZ-TP-2611-L3-OLD.json",
+      "recordPath": "/api/tables/PZ-TP-2611-L3-OLD/record",
+      "sha256": "1c659f6b4715054eac8f03a06a61619e27aaa602d8d31ec1517fbf8bf17beb98"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "pendingReportBytes": 311296,
+  "pendingEntries": 4,
+  "withinBudget": true,
+  "budgetBytes": 12582912,
+  "navigatorStorageUsage": 266240,
+  "navigatorStorageQuota": 10737684480,
+  "failureAttemptsByTable": [
+    [
+      "PZ-TP-2612-L2",
+      3
+    ]
+  ],
+  "threeFailEvent": {
+    "attempts": 3,
+    "pendingBytes": 311296,
+    "withinBudget": true
+  },
+  "phaseMs": 1533
+}

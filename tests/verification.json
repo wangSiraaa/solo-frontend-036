@@ -1,0 +1,308 @@
+{
+  "generatedAt": "2026-12-10T07:28:41.371Z",
+  "taskId": "fe-sec-036",
+  "baseUrl": "http://127.0.0.1:8136",
+  "staticUrl": "http://127.0.0.1:8137",
+  "totals": {
+    "checks": 46,
+    "passed": 46,
+    "failed": 0
+  },
+  "measurements": {
+    "catalogRenderMs": 130,
+    "programBytesCdp": 110385,
+    "programBytesPerf": 97944,
+    "budgetProgram": 148000,
+    "abort": {
+      "readResponseBodyAtAbort": {
+        "appReaderBytes": 163840,
+        "cdpDataBytesBeforeAbortWindow": 163840,
+        "cdpDataBytesTotal": 163840,
+        "totalBody": 588008
+      },
+      "actualConnectionAtAbort": {
+        "requestId": "5149.11",
+        "url": "http://127.0.0.1:8136/api/tables/PZ-TP-2612-L1/stream",
+        "cdpConnectionId": 45,
+        "protocol": "http/1.1",
+        "remoteIp": "127.0.0.1",
+        "remotePort": 8136,
+        "headerXConnId": "1",
+        "loadingFailed": {
+          "errorText": "net::ERR_ABORTED",
+          "canceled": true,
+          "delayMsAfterClick": 47
+        },
+        "lastDataReceivedGapMs": -2
+      },
+      "appStopLatencyMs": 2,
+      "abortReason": "switch-line"
+    },
+    "pendingAfterThreeFailures": {
+      "pendingReportBytes": 311296,
+      "pendingEntries": 4,
+      "withinBudget": true,
+      "budgetBytes": 12582912,
+      "navigatorStorageUsage": 266240,
+      "navigatorStorageQuota": 10737684480,
+      "failureAttemptsByTable": [
+        [
+          "PZ-TP-2612-L2",
+          3
+        ]
+      ],
+      "threeFailEvent": {
+        "attempts": 3,
+        "pendingBytes": 311296,
+        "withinBudget": true
+      },
+      "phaseMs": 1533
+    },
+    "refetch": {
+      "startNodeMs": 1796887719101,
+      "completionAtIso": "2026-12-10T07:28:39.182Z",
+      "completionEpoch": 1796887719182,
+      "nodeObservedMs": 1796887719189,
+      "appDurationMs": 48,
+      "trigger": "refetch",
+      "bytes": 588008,
+      "sha256": "f67a76c9689acdec16fe91eb67252f5735174acb9de3f9951df4a93886f644f5",
+      "connId": "5",
+      "obsDomEpoch": "1796887719182",
+      "obsDomText": "2026-12-10T07:28:39.182Z（1796887719182）"
+    }
+  },
+  "checks": [
+    {
+      "name": "首览目录 2 秒内渲染概要",
+      "ok": true,
+      "detail": "130 ms"
+    },
+    {
+      "name": "首览前 2s 未取大表流/数据体（仅概要）",
+      "ok": true,
+      "detail": "only program + /api/catalog"
+    },
+    {
+      "name": "实收前端程序 < 148000 B（CDP 编码口径）",
+      "ok": true,
+      "detail": "CDP=110385 B；ResourceTiming decoded=97944 B；/index.html=11268 /css/app.css=13039 /js/app.js=40893 /js/recipe-data.js=18552 /js/storage.js=6451 /js/downloader.js=16693 /js/hash.js=3489"
+    },
+    {
+      "name": "前端程序磁盘正文合计约 107.8 KB（远低于 148000）",
+      "ok": true,
+      "detail": "110385 B"
+    },
+    {
+      "name": "三条产线",
+      "ok": true,
+      "detail": "1#生产线/2#生产线/3#生产线"
+    },
+    {
+      "name": "十二批 × 96 项常量",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "两份同名配方表（L1/L2 标题完全相同）",
+      "ok": true,
+      "detail": "PZ-TP-2612-L1,PZ-TP-2612-L2"
+    },
+    {
+      "name": "一次更正再发（R2 revision=2，更正 6 项编号）",
+      "ok": true,
+      "detail": "correctedKeys=B03-017,B07-042,B07-058,B09-031,B11-080,B12-096"
+    },
+    {
+      "name": "更正仅改计划内 6 项读数（Node 地面真值）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更正主核项 B07-042 旧→新",
+      "ok": true,
+      "detail": "129.6 → 128.4"
+    },
+    {
+      "name": "另一批完整旧表首访即可按编号核验（B12-096，CRC 一致）",
+      "ok": true,
+      "detail": "mean=97.2 expected=97.2"
+    },
+    {
+      "name": "限速生效：等待期已读 ≥150 KiB 且未完成",
+      "ok": true,
+      "detail": "appReceived=163840 B"
+    },
+    {
+      "name": "Chrome 记录到中止时已读响应体为真实半截（>80 KiB 且 < 总字节）",
+      "ok": true,
+      "detail": "app=163840 cdp=163840 total=163840"
+    },
+    {
+      "name": "中止时实际连接即旧 L1 流（含 x-conn-id / 远端端口 / aborted 失败）",
+      "ok": true,
+      "detail": "conn=1 remote=127.0.0.1:8136 fail=net::ERR_ABORTED"
+    },
+    {
+      "name": "中止后 1 秒内停止读取旧流（应用实测停止延迟 ≤1000ms）",
+      "ok": true,
+      "detail": "stopLatency=2 ms；CDP 失败延迟=47 ms；末块距点击=-2 ms"
+    },
+    {
+      "name": "CDP 中止事件在 1.5s 内到达",
+      "ok": true,
+      "detail": "47 ms"
+    },
+    {
+      "name": "服务端确认旧连接已关闭为 client-abort（与 Chrome 实际连接同 connId）",
+      "ok": true,
+      "detail": "server conn#1 bytes=163840 state=client-abort"
+    },
+    {
+      "name": "换线后界面当前选择为二线同名表",
+      "ok": true,
+      "detail": "{\"href\":\"http://127.0.0.1:8136/index.html\",\"title\":\"纸机配方试验表\",\"id\":\"PZ-TP-2612-L2 ｜ 同名表·二线发放 ｜ 发放 2026/12/10 00:35:00 ｜ 纸厂工艺科\",\"hasDetailId\":true}"
+    },
+    {
+      "name": "前一条线 L1 未被错误显示为已收齐（显示下载中断）",
+      "ok": true,
+      "detail": "badge=\"下载中断·残件未入库\" archived=false"
+    },
+    {
+      "name": "残件 L1 不在本机可查档案、核验被拒（不能办理残件）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "对残件执行编号核验返回 NOT_ARCHIVED",
+      "ok": true,
+      "detail": "{\"ok\":false,\"reason\":\"NOT_ARCHIVED\",\"tableId\":\"PZ-TP-2612-L1\"}"
+    },
+    {
+      "name": "观测条写出中止已读字节与停止延迟",
+      "ok": true,
+      "detail": "read=163840 stop=2"
+    },
+    {
+      "name": "中止残件进入本地待清理队列且 ≤12 MiB",
+      "ok": true,
+      "detail": "163840 B / 1 份"
+    },
+    {
+      "name": "事故期间另一批完整旧表 UI 可查且读数与真值一致（B07-042）",
+      "ok": true,
+      "detail": "{\"code\":\"PZ-TP-2611-L3-OLD|B07|042\",\"mean\":\"128.8 °C\",\"crc\":\"记录 CRC 一致\"}"
+    },
+    {
+      "name": "三次失败确实发生（L2 三次尝试）",
+      "ok": true,
+      "detail": "attempts=3 counts=[[\"PZ-TP-2612-L2\",3]]"
+    },
+    {
+      "name": "三次失败后本地待清理量在 12 MiB 内（探针口径）",
+      "ok": true,
+      "detail": "311296 B = 0.297 MiB"
+    },
+    {
+      "name": "Chrome navigator.storage.estimate 总占用 ≤ 12 MiB",
+      "ok": true,
+      "detail": "usage=266240 B (0.254 MiB) quota=10737684480"
+    },
+    {
+      "name": "观测条同步显示待清理计量与预算",
+      "ok": true,
+      "detail": "304.0 KiB / 12 MiB"
+    },
+    {
+      "name": "恢复后合法重取 L1 成功且 trigger=refetch",
+      "ok": true,
+      "detail": "duration=48ms"
+    },
+    {
+      "name": "重取完成时刻被 Chrome/页面记录（DOM dataset.epoch 与事件一致）",
+      "ok": true,
+      "detail": "2026-12-10T07:28:39.182Z（1796887719182） epoch=1796887719182"
+    },
+    {
+      "name": "重取字节 SHA-256 与服务端地面真值一致",
+      "ok": true,
+      "detail": "f67a76c9689acdec"
+    },
+    {
+      "name": "重取墙钟耗时合理（恢复后放开限速，< 10s）",
+      "ok": true,
+      "detail": "88 ms"
+    },
+    {
+      "name": "接班员凭编号核 L1 第07批第042项读数与真值一致、CRC 一致、10 个读数",
+      "ok": true,
+      "detail": "{\"code\":\"PZ-TP-2612-L1|B07|042\",\"mean\":\"129.6 °C\",\"crc\":\"记录 CRC 一致\",\"chips\":10}"
+    },
+    {
+      "name": "接班核验写入只追加台账",
+      "ok": true,
+      "detail": "ledger=3 条"
+    },
+    {
+      "name": "更正再发版 R2 可获取并定位 B07-042",
+      "ok": true,
+      "detail": "PZ-TP-2612-L1-R2|B07|042"
+    },
+    {
+      "name": "更正读数旧→新与地面真值一致（129.6 → 128.4）",
+      "ok": true,
+      "detail": "更正依据：第07批第042项车速读数录入口径错误，均值更正（主核项） 更正前 129.6 °C → 更正后 128.4 °C（2026-12-10T16:20:00+08:00）"
+    },
+    {
+      "name": "更正项记录 CRC 仍一致",
+      "ok": true,
+      "detail": "记录 CRC 一致"
+    },
+    {
+      "name": "R2 入库且信封载明恰好 6 条更正、哈希一致",
+      "ok": true,
+      "detail": "{\"corrections\":6,\"sha\":\"1e22697d8855c50d75c0dde66a07a62b03df4489dd24be41c92ee1562740aae3\"}"
+    },
+    {
+      "name": "一键清理后待清理量归零",
+      "ok": true,
+      "detail": "{\"bytes\":0,\"budgetBytes\":12582912,\"withinBudget\":true,\"count\":0,\"entries\":[]}"
+    },
+    {
+      "name": "主流程无未捕获 JS 页面错误（故障注入的网络资源日志属预期）",
+      "ok": true,
+      "detail": "pageErrors=；预期网络噪音 3 条"
+    },
+    {
+      "name": "静态服务器托管时自动降级为 static 模式且目录可渲染",
+      "ok": true,
+      "detail": "mode=static"
+    },
+    {
+      "name": "静态模式内置旧表核验可用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "静态模式 + CDP 200KiB/s 下中止同样 1s 内停读且残件不入库",
+      "ok": true,
+      "detail": "stop=0ms read=124500B"
+    },
+    {
+      "name": "静态模式中止的 L3 未入库",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "静态模式解除限速后重取完整收齐且哈希正确",
+      "ok": true,
+      "detail": "sha=0484dd8447ee9571 expected=0484dd8447ee9571"
+    },
+    {
+      "name": "静态子流程无页面错误",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "serverLogTail": "stopLatencyMs\":0}\n[drill] stream-open {\"connId\":3,\"tableId\":\"PZ-TP-2612-L2\",\"remotePort\":40698,\"bytes\":587114}\n[drill] fault-consume {\"connId\":3,\"tableId\":\"PZ-TP-2612-L2\",\"kind\":\"reset-after\",\"remaining\":1}\n[drill] stream-close {\"connId\":3,\"tableId\":\"PZ-TP-2612-L2\",\"state\":\"fault-reset\",\"bytesSent\":65536,\"total\":587114,\"chunks\":4,\"stopLatencyMs\":0}\n[drill] stream-open {\"connId\":4,\"tableId\":\"PZ-TP-2612-L2\",\"remotePort\":40680,\"bytes\":587114}\n[drill] fault-consume {\"connId\":4,\"tableId\":\"PZ-TP-2612-L2\",\"kind\":\"reset-after\",\"remaining\":0}\n[drill] stream-close {\"connId\":4,\"tableId\":\"PZ-TP-2612-L2\",\"state\":\"fault-reset\",\"bytesSent\":65536,\"total\":587114,\"chunks\":4,\"stopLatencyMs\":1}\n[drill] drill-recover {\"rateBps\":0}\n[drill] stream-open {\"connId\":5,\"tableId\":\"PZ-TP-2612-L1\",\"remotePort\":40714,\"bytes\":588008}\n[drill] stream-close {\"connId\":5,\"tableId\":\"PZ-TP-2612-L1\",\"state\":\"completed\",\"bytesSent\":588008,\"total\":588008,\"chunks\":36,\"stopLatencyMs\":1}\n[drill] stream-open {\"connId\":6,\"tableId\":\"PZ-TP-2612-L1-R2\",\"remotePort\":40714,\"bytes\":594586}\n[drill] stream-close {\"connId\":6,\"tableId\":\"PZ-TP-2612-L1-R2\",\"state\":\"completed\",\"bytesSent\":594586,\"total\":594586,\"chunks\":37,\"stopLatencyMs\":1}\n"
+}

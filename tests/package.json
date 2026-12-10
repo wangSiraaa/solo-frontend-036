@@ -1,0 +1,13 @@
+{
+  "name": "paper-recipe-desk-036-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "fe-sec-036 真实 Chromium + CDP 端到端核查（应用本身零依赖，此目录仅核查用）",
+  "type": "module",
+  "scripts": {
+    "verify": "node verify.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

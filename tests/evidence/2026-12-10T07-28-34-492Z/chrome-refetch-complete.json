@@ -1,0 +1,13 @@
+{
+  "startNodeMs": 1796887719101,
+  "completionAtIso": "2026-12-10T07:28:39.182Z",
+  "completionEpoch": 1796887719182,
+  "nodeObservedMs": 1796887719189,
+  "appDurationMs": 48,
+  "trigger": "refetch",
+  "bytes": 588008,
+  "sha256": "f67a76c9689acdec16fe91eb67252f5735174acb9de3f9951df4a93886f644f5",
+  "connId": "5",
+  "obsDomEpoch": "1796887719182",
+  "obsDomText": "2026-12-10T07:28:39.182Z（1796887719182）"
+}

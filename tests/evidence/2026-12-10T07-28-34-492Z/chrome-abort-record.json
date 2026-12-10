@@ -1,0 +1,25 @@
+{
+  "readResponseBodyAtAbort": {
+    "appReaderBytes": 163840,
+    "cdpDataBytesBeforeAbortWindow": 163840,
+    "cdpDataBytesTotal": 163840,
+    "totalBody": 588008
+  },
+  "actualConnectionAtAbort": {
+    "requestId": "5149.11",
+    "url": "http://127.0.0.1:8136/api/tables/PZ-TP-2612-L1/stream",
+    "cdpConnectionId": 45,
+    "protocol": "http/1.1",
+    "remoteIp": "127.0.0.1",
+    "remotePort": 8136,
+    "headerXConnId": "1",
+    "loadingFailed": {
+      "errorText": "net::ERR_ABORTED",
+      "canceled": true,
+      "delayMsAfterClick": 47
+    },
+    "lastDataReceivedGapMs": -2
+  },
+  "appStopLatencyMs": 2,
+  "abortReason": "switch-line"
+}

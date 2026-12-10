@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>纸厂配方离线试验交接台 · fe-sec-036</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231f5c46'/%3E%3Ctext x='8' y='12' font-size='10' text-anchor='middle' fill='white'%3E%E7%BA%B8%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">纸</span>
+      <span>纸厂配方离线试验交接台</span>
+      <span class="task-tag">fe-sec-036</span>
+    </div>
+    <div class="top-status">
+      <span class="dot" id="connDot" data-testid="conn-dot"></span>
+      <span id="connStatus" data-testid="conn-status">目录连接检测中…</span>
+      <label style="font-weight:400;opacity:.85">值班/接班员
+        <input id="operatorName" value="接班员·周敏" style="width:120px;border-radius:6px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;padding:3px 6px" />
+      </label>
+    </div>
+  </header>
+
+  <!-- Chrome/CDP 四项核查读数的页内对照口径 -->
+  <section class="obs-strip" aria-label="核查读数">
+    <div class="obs-cell">
+      <span class="k">已经读到的响应体（中止时旧流）</span>
+      <span class="v" id="obsReadBytes" data-testid="obs-read-bytes">0 B</span>
+    </div>
+    <div class="obs-cell">
+      <span class="k">中止时实际连接</span>
+      <span class="v" id="obsConn" data-testid="obs-conn">—</span>
+    </div>
+    <div class="obs-cell">
+      <span class="k">重取完成时刻</span>
+      <span class="v" id="obsRefetchAt" data-testid="obs-refetch-at">—</span>
+    </div>
+    <div class="obs-cell">
+      <span class="k">三次失败后本地待清理（上限 12 MiB）</span>
+      <span class="v" id="obsPending" data-testid="obs-pending">0 B / 12 MiB</span>
+    </div>
+  </section>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="card">
+        <h2>产线切换 <span class="sub">换线即停旧流</span></h2>
+        <div class="line-tabs" id="lineTabs" role="tablist" aria-label="三条产线"></div>
+      </section>
+
+      <section class="card">
+        <h2>配方目录 · 概要 <span class="sub" id="catalogMeta">仅概要</span>
+          <button class="btn ghost sm" id="refreshCatalog" style="margin-left:auto">刷新</button>
+        </h2>
+        <div class="notice info" id="sameNameHint" style="margin-top:0;margin-bottom:10px">
+          目录中有 <b>两份同名《纸机配方试验表》</b>（一线 / 二线），另有一线<b>更正再发</b>版。
+          认表只凭 <b>表号 + 产线 + 版本</b>，不能只看名称。
+        </div>
+        <div class="catalog-list" id="catalogList" data-testid="catalog-list"></div>
+      </section>
+    </aside>
+
+    <section class="content">
+      <!-- 当前选中表：下载 / 中止 / 重取 / 状态 -->
+      <section class="card" id="detailCard" data-testid="detail-card">
+        <div class="detail-head">
+          <div>
+            <div class="detail-title" id="detailTitle" data-testid="detail-title">—</div>
+            <div class="detail-id" id="detailId" data-testid="detail-id">—</div>
+          </div>
+          <div id="detailBadges" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"></div>
+        </div>
+        <div class="detail-grid" id="detailGrid"></div>
+        <div class="actions">
+          <button class="btn" id="btnDownload" data-action="download" data-testid="btn-download">↓ 下载大表（流式）</button>
+          <button class="btn danger" id="btnAbort" data-action="abort" data-testid="btn-abort" disabled>■ 中止读取</button>
+          <button class="btn warn" id="btnRefetch" data-action="refetch" data-testid="btn-refetch">↻ 重新获取</button>
+          <button class="btn secondary" id="btnVerifyCurrent" data-action="verify-current" data-testid="btn-verify-current">按编号核验本表</button>
+          <span class="badge st-queued" id="detailStateBadge" data-testid="detail-state">未获取</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progressBar" data-testid="progress-bar">
+            <div class="progress-fill" id="progressFill" data-testid="progress-fill"></div>
+          </div>
+          <div class="progress-text">
+            <span id="progressBytes" data-testid="progress-bytes">0 / 0 B</span>
+            <span id="progressRate" data-testid="progress-rate">0 B/s</span>
+            <span id="progressPct" data-testid="progress-pct">0%</span>
+          </div>
+        </div>
+        <div id="detailNotice"></div>
+      </section>
+
+      <div class="two-col">
+        <!-- 接班员凭编号核批次与读数 -->
+        <section class="card" id="verifyCard">
+          <h2>接班核验 · 凭编号核批次与读数 <span class="sub">表号 + 批次 + 项号</span></h2>
+          <div class="form-row">
+            <div class="field" style="flex:1;min-width:200px">
+              <label for="verifyTable">已收齐表（本机档案 / 服务器记录）</label>
+              <select id="verifyTable" data-testid="verify-table"></select>
+            </div>
+            <div class="field">
+              <label for="verifyBatch">批次</label>
+              <select id="verifyBatch" data-testid="verify-batch"></select>
+            </div>
+            <div class="field">
+              <label for="verifySeq">批内项号（1–96）</label>
+              <input id="verifySeq" data-testid="verify-seq" value="42" style="width:110px" inputmode="numeric" />
+            </div>
+            <button class="btn" id="btnVerify" data-testid="btn-verify">按编号核验</button>
+          </div>
+          <div class="form-row" style="margin-top:8px">
+            <button class="btn ghost sm" id="btnHeroCorrection" data-testid="btn-hero-correction">定位更正主核项：一线更正版 · 第07批 · 第042项</button>
+            <button class="btn ghost sm" id="btnServerRecord" data-testid="btn-server-record">向服务器核对单条读数</button>
+          </div>
+          <div class="verify-result" id="verifyResult" data-testid="verify-result">
+            <div class="notice info" style="margin-top:0">选择已收齐的表与编号后点「按编号核验」。残件/中断表不会出现在可核验档案中。</div>
+          </div>
+        </section>
+
+        <!-- 本机完整旧表档案 -->
+        <section class="card" id="archiveCard">
+          <h2>本机已收齐档案 <span class="sub">完整旧表随时可查</span>
+            <button class="btn ghost sm" id="btnReseed" style="margin-left:auto" title="重新生成内置完整旧表">重置内置旧表</button>
+          </h2>
+          <div class="archive-list" id="archiveList" data-testid="archive-list"></div>
+        </section>
+      </div>
+
+      <!-- 残件 / 待清理 -->
+      <section class="card" id="pendingCard">
+        <h2>残件与本地待清理 <span class="sub">中断/失败片段不办理，可清理</span></h2>
+        <div class="actions" style="margin-bottom:10px">
+          <span class="badge st-failed" id="pendingSummaryBadge" data-testid="pending-summary">待清理 0 B</span>
+          <button class="btn danger sm" id="btnClearPending" data-testid="btn-clear-pending">清理本地残件</button>
+          <button class="btn ghost sm" id="btnRefreshPending">刷新计量</button>
+          <span class="sub" id="pendingBudgetNote">硬预算 12 MiB（12,582,912 B），超量自动丢弃最旧片段</span>
+        </div>
+        <div style="overflow:auto">
+          <table class="pending-table" id="pendingTable" data-testid="pending-table">
+            <thead><tr><th>残件键</th><th>表号</th><th>尝试</th><th>原因</th><th>字节</th><th>时间</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 演练控制台：限速 / 三次失败 / 恢复 -->
+      <section class="card" id="drillCard">
+        <h2>演练控制台 <span class="sub">离线试验配套条件注入（也可用 CDP / Playwright 等效操作）</span></h2>
+        <div class="drill-grid">
+          <div class="drill-box">
+            <h3>① 限速 200 KiB/s</h3>
+            <p>流式大表默认即按 204,800 B/s 分块发送；可调整或解除。</p>
+            <div class="form-row">
+              <div class="field"><label for="rateInput">速率 B/s</label>
+                <input id="rateInput" data-testid="rate-input" value="204800" style="width:130px" inputmode="numeric" />
+              </div>
+              <button class="btn sm" id="btnApplyRate" data-testid="btn-apply-rate">应用限速</button>
+              <button class="btn secondary sm" id="btnClearRate" data-testid="btn-clear-rate">解除限速</button>
+            </div>
+          </div>
+          <div class="drill-box">
+            <h3>② 注入三次失败</h3>
+            <p>随后对当前表的下载将连续失败 3 次（每次先流 64 KiB 再断连），用于核查本地待清理量。</p>
+            <div class="actions">
+              <button class="btn warn sm" id="btnArmFailures" data-testid="btn-arm-failures">注入三次失败（断流）</button>
+              <button class="btn ghost sm" id="btnArm500" data-testid="btn-arm-500">注入三次 500</button>
+            </div>
+          </div>
+          <div class="drill-box">
+            <h3>③ 恢复并合法重取</h3>
+            <p>清除故障、放开限速；之后点「重新获取」即合法重取并记录完成时刻。</p>
+            <div class="actions">
+              <button class="btn" id="btnRecover" data-testid="btn-recover">✓ 恢复服务</button>
+              <button class="btn ghost sm" id="btnDrillState">查看服务端遥测</button>
+            </div>
+          </div>
+        </div>
+        <div class="drill-state" id="drillState" data-testid="drill-state" style="margin-top:10px">尚未读取演练状态</div>
+      </section>
+
+      <!-- 事件日志 -->
+      <section class="card">
+        <h2>交接事件日志 <span class="sub">含中止停止延迟、连接、重取完成、三次失败计量</span>
+          <button class="btn ghost sm" id="btnClearLog" style="margin-left:auto">清空</button>
+        </h2>
+        <div class="log-panel" id="logPanel" data-testid="log-panel"></div>
+      </section>
+
+      <div class="footer-note">
+        纸厂配方离线试验交接台 · 原生 ES Module + 零运行时依赖 · 数据为固定种子确定性合成（12 批 × 96 项 = 1152 读数项）·
+        探针 <span class="mono">window.__paper</span> 供真实 Chrome / CDP 核查
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

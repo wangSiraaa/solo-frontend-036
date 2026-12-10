@@ -1,0 +1,22 @@
+{
+  "name": "paper-mill-recipe-desk-036",
+  "version": "1.0.0",
+  "private": true,
+  "description": "纸厂配方离线试验交接台（fe-sec-036）：三产线、十二批×96 项、两份同名表与更正再发；限速流式下载、中止即停旧流、残件不入库、完整旧表可查、三次失败待清理计量与恢复重取。",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node tests/verify.mjs",
+    "build:data": "node scripts/build-data.mjs",
+    "verify": "node tests/verify.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  },
+  "license": "UNLICENSED"
+}
